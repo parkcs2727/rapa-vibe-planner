@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summer Study Planner</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Summer Learning</p>
+        <h1>🌴 Summer Study Planner</h1>
+        <p class="subtitle">포모도로, 학습 노트, 코드 기록, 이미지 자료를 한곳에서 관리하세요.</p>
+      </div>
+      <div class="summer-badge" aria-hidden="true">🍉 🏖️ 🐚</div>
+    </header>
+
+    <aside class="sidebar">
+      <nav>
+        <button class="nav-button active" data-page="home">🏠 홈</button>
+        <button class="nav-button" data-page="timer">⏱️ 타이머</button>
+        <button class="nav-button" data-page="notes">🐚 학습 노트</button>
+        <button class="nav-button" data-page="markdown">📝 마크다운</button>
+        <button class="nav-button" data-page="code">💻 코드 노트</button>
+        <button class="nav-button" data-page="gallery">🖼️ 갤러리</button>
+      </nav>
+      <div class="sidebar-card">
+        <strong>오늘의 응원</strong>
+        <p>작은 집중 시간이 모여 큰 성장이 됩니다.</p>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section id="home" class="page active-page">
+        <div class="hero-card beach-card">
+          <div>
+            <p class="eyebrow">Today's Goal</p>
+            <h2>오늘의 학습 목표</h2>
+            <div class="goal-row">
+              <input id="goalInput" type="text" placeholder="예: JavaScript 이벤트 복습하기" />
+              <button id="saveGoalBtn" class="primary-btn">저장</button>
+            </div>
+            <p id="savedGoal" class="saved-goal">아직 저장된 목표가 없습니다.</p>
+          </div>
+          <div class="hero-emoji" aria-hidden="true">🏖️</div>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="stat-card">
+            <span>⏱️</span>
+            <h3>포모도로</h3>
+            <p>25분 집중, 5분 휴식 루틴으로 학습 흐름을 만듭니다.</p>
+          </article>
+          <article class="stat-card">
+            <span>📝</span>
+            <h3>노트 분리</h3>
+            <p>일반 메모, 마크다운, 코드 작성 공간을 각각 분리했습니다.</p>
+          </article>
+          <article class="stat-card">
+            <span>🖼️</span>
+            <h3>이미지 자료</h3>
+            <p>첨부한 이미지를 카드형 갤러리로 정리할 수 있습니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="timer" class="page">
+        <div class="section-header">
+          <p class="eyebrow">Focus Timer</p>
+          <h2>⏱️ 타이머 & 포모도로</h2>
+        </div>
+
+        <div class="timer-layout">
+          <div class="timer-card">
+            <div id="timerModeLabel" class="timer-mode">일반 타이머</div>
+            <div id="timeDisplay" class="time-display">25:00</div>
+            <div id="timerStatus" class="timer-status">대기 중</div>
+            <div class="timer-buttons">
+              <button id="startTimerBtn" class="primary-btn">시작</button>
+              <button id="pauseTimerBtn" class="secondary-btn">일시정지</button>
+              <button id="resetTimerBtn" class="secondary-btn">초기화</button>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h3>설정</h3>
+            <label>
+              모드
+              <select id="timerMode">
+                <option value="normal">일반 타이머</option>
+                <option value="pomodoro">포모도로</option>
+              </select>
+            </label>
+            <label>
+              일반 타이머 시간(분)
+              <input id="normalMinutes" type="number" min="1" value="25" />
+            </label>
+            <label>
+              공부 시간(분)
+              <input id="studyMinutes" type="number" min="1" value="25" />
+            </label>
+            <label>
+              짧은 휴식(분)
+              <input id="shortBreakMinutes" type="number" min="1" value="5" />
+            </label>
+            <label>
+              긴 휴식(분)
+              <input id="longBreakMinutes" type="number" min="1" value="15" />
+            </label>
+            <button id="applyTimerSettingsBtn" class="primary-btn full-width">설정 적용</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="notes" class="page">
+        <div class="section-header">
+          <p class="eyebrow">Plain Notes</p>
+          <h2>🐚 학습 노트 및 메모</h2>
+        </div>
+        <div class="editor-grid">
+          <div class="editor-panel">
+            <input id="noteTitle" type="text" placeholder="노트 제목" />
+            <textarea id="noteContent" rows="10" placeholder="학습 내용을 자유롭게 적어보세요."></textarea>
+            <button id="saveNoteBtn" class="primary-btn">노트 저장</button>
+          </div>
+          <div>
+            <h3>저장된 노트</h3>
+            <div id="notesList" class="item-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="markdown" class="page">
+        <div class="section-header">
+          <p class="eyebrow">Markdown Notes</p>
+          <h2>📝 마크다운 노트</h2>
+        </div>
+        <input id="markdownTitle" type="text" placeholder="마크다운 노트 제목" />
+        <div class="markdown-grid">
+          <textarea id="markdownInput" rows="14" placeholder="# 오늘 배운 내용\n\n- 핵심 개념\n- 예제 코드\n- 복습 포인트"></textarea>
+          <div id="markdownPreview" class="markdown-preview">미리보기가 여기에 표시됩니다.</div>
+        </div>
+        <div class="button-row">
+          <button id="saveMarkdownBtn" class="primary-btn">마크다운 저장</button>
+          <button id="clearMarkdownBtn" class="secondary-btn">입력 비우기</button>
+        </div>
+        <h3>저장된 마크다운</h3>
+        <div id="markdownList" class="item-list"></div>
+      </section>
+
+      <section id="code" class="page">
+        <div class="section-header">
+          <p class="eyebrow">Code Workspace</p>
+          <h2>💻 코드 노트</h2>
+        </div>
+        <input id="codeTitle" type="text" placeholder="코드 노트 제목" />
+        <div class="code-grid">
+          <label>HTML<textarea id="htmlCode" rows="10" placeholder="<h1>Hello</h1>"></textarea></label>
+          <label>CSS<textarea id="cssCode" rows="10" placeholder="h1 { color: coral; }"></textarea></label>
+          <label>JS<textarea id="jsCode" rows="10" placeholder="console.log('Hello');"></textarea></label>
+        </div>
+        <div class="button-row">
+          <button id="runCodeBtn" class="primary-btn">실행</button>
+          <button id="saveCodeBtn" class="secondary-btn">코드 저장</button>
+        </div>
+        <iframe id="codePreview" title="코드 실행 결과"></iframe>
+        <h3>저장된 코드</h3>
+        <div id="codeList" class="item-list"></div>
+      </section>
+
+      <section id="gallery" class="page">
+        <div class="section-header">
+          <p class="eyebrow">Image Gallery</p>
+          <h2>🖼️ 이미지 첨부 갤러리</h2>
+        </div>
+        <div class="gallery-form">
+          <input id="imageTitle" type="text" placeholder="이미지 제목" />
+          <input id="imageInput" type="file" accept="image/*" />
+        </div>
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="imageModal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeModalBtn" class="close-btn">닫기</button>
+      <img id="modalImage" src="" alt="확대 이미지" />
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
